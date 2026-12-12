@@ -1,21 +1,39 @@
-node_modules/
-*.db
-*.db-wal
-*.db-shm
-dist/
-
-# 运行时产物（代码自动创建，不应入库）
-checkpoints/
-tool-results/
-eval/results/
-config/skills/
-trace-data/
-data/
-.audit/
-.audit-cache/
-.superpowers/
-*.stackdump
-
-# 环境变量与密钥
+# Local state and private configuration
+LocalData/
 .env
 .env.*
+.npmrc
+*.local
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.db-*
+*.log
+
+# Dependencies, build outputs and test scratch space
+node_modules/
+.npm/
+.cache/
+.qa*/
+/Windows-text-dev-*/
+/desktop/ui.js
+/desktop/ui.css
+/desktop/core.mjs
+/desktop/inputs.json
+/dist/
+/coverage/
+*.zip
+*.7z
+*.tar.gz
+*.exe
+*.onnx
+*.gguf
+*.safetensors
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

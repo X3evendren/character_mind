@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Character Mind · Flash 专项</title>
+    <style>
+      body {
+        background: #f7faf8;
+        color: #1d3833;
+        font:
+          15px/1.65 'Microsoft YaHei UI',
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 620px;
+        margin: auto;
+        padding: 30px;
+      }
+      small {
+        font-size: 13px;
+        color: #4d6c64;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 6px 0 14px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      section {
+        padding: 12px 20px;
+        background: white;
+        border: 1px solid #dbe7e1;
+        border-radius: 14px;
+      }
+      b {
+        font-weight: 600;
+      }
+      input,
+      button {
+        font: inherit;
+        border: 1px solid #bfcfc8;
+        border-radius: 9px;
+        padding: 9px 16px;
+        background: white;
+        color: inherit;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 6px 0;
+      }
+      input:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #719e94;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      #go,
+      #share {
+        background: #19624f;
+        color: white;
+        border-color: #19624f;
+      }
+      #buttons {
+        display: flex;
+        gap: 10px;
+        margin: 14px 0;
+        flex-wrap: wrap;
+      }
+      #state {
+        color: #72532b;
+      }
+      pre {
+        font:
+          14px/1.55 'Consolas',
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      details {
+        margin: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>CHARACTER MIND　/　DEEPSEEK FLASH</small>
+      <h1>把角色回答和判断分开测</h1>
+      <div id="setup">
+        <section>
+          <p>
+            <b>01 / 02　同一句话，直问和 Agent 各一次</b><br />周五下午三点在东馆看展 →
+            改到周六，地点不变，别忘带伞
+          </p>
+          <p><b>03　资料够不够</b><br />只知道旧钢琴是姨妈送的，能回答品牌吗？</p>
+          <p><b>04　插话有没有新要求</b><br />“好啊，顺便加一份素餐”</p>
+        </section>
+        <p id="billing">
+          只向 api.deepseek.com 发送固定虚构样本，模型 deepseek-flash。按你的账户计费，最多 4
+          次，每次最多输出 256 tokens，不重试。停止前已发的请求可能计费。
+        </p>
+        <label for="key">新 DeepSeek API Key · 只在本窗口输入</label>
+        <input
+          id="key"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="请勿使用曾公开过的密钥"
+        />
+        <small
+          >本应用不保存密钥，不读取日常对话，不开语音。完成后可先查看结果，再决定是否交回本轮任务。</small
+        >
+      </div>
+      <p role="status" id="state"></p>
+      <div id="results"></div>
+      <div id="buttons">
+        <button id="go" disabled>确认计费并开始</button
+        ><button id="share" hidden>将下方虚构样本结果交回本轮并关闭</button
+        ><button id="cancel">取消并关闭</button>
+      </div>
+      <details id="preview" hidden>
+        <summary>核对要交回的全部内容（仅本次结果）</summary>
+        <pre id="detail"></pre>
+      </details>
+    </main>
+    <script src="flash.js"></script>
+  </body>
+</html>

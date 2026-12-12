@@ -1,43 +1,29 @@
 {
-  "name": "character-mind-v3",
-  "version": "3.0.0-ts",
+  "name": "character-mind",
+  "productName": "Character Mind",
+  "version": "0.6.1-text.1",
   "private": true,
-  "description": "Character Mind — evidence-linked memory and integrated affective dynamics.",
   "type": "module",
+  "main": "desktop/main.cjs",
   "scripts": {
-    "dev": "tsx src/dev-entry.ts",
-    "start": "tsx src/dev-entry.ts",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "eval": "tsx src/eval/run-eval.ts",
-    "eval:safety": "tsx src/eval/run-eval.ts --suite safety",
-    "eval:personality": "tsx src/eval/run-eval.ts --suite personality",
-    "test:cognition": "node --experimental-transform-types --import ./tests/resolve-typescript.mjs --test tests/cognition.test.ts tests/cognitive-integration.test.ts tests/dynamics.test.ts",
-    "typecheck": "tsc --noEmit",
-    "test:tui": "vitest run src/ui/workspace.test.tsx",
-    "test:live": "tsx tests/live-smoke.ts",
-    "test:live-affect": "tsx tests/live-affect.ts"
+    "build": "node build.mjs",
+    "start": "npm run build && electron .",
+    "check:persona": "node --test test/persona-state.test.mjs test/agreement.test.mjs test/probes.test.mjs",
+    "test": "node --test test/archive.test.mjs test/autonomous.test.mjs test/continuity.test.mjs test/engine.test.mjs test/goals.test.mjs test/local.test.mjs test/scope.test.mjs test/selector.test.mjs test/text-runtime.test.mjs test/persona-state.test.mjs test/agreement.test.mjs test/probes.test.mjs",
+    "pack": "npm run build && node pack.mjs"
   },
   "dependencies": {
-    "fast-glob": "3.3.3",
-    "ink": "7.0.6",
-    "marked": "18.0.5",
-    "openai": "6.42.0",
-    "react": "19.2.7",
-    "string-width": "8.2.1",
-    "strip-ansi": "7.2.0",
-    "tsx": "4.22.4",
-    "yaml": "2.9.0",
-    "zod": "4.4.3",
-    "zustand": "5.0.14"
+    "@earendil-works/pi-agent-core": "1.10.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "@types/node": "^25.7.0",
-    "@types/react": "^19.3.0",
-    "typescript": "^6.0.3",
-    "vitest": "^3.2.4"
-  },
-  "engines": {
-    "node": ">=24.0.0"
+    "electron": "45.7.0",
+    "esbuild": "^0.27.0",
+    "prettier": "^3.10.2"
   }
 }
